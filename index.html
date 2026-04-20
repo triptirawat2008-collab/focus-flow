@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Flow — Study Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="flash" id="flash"></div>
+
+  <div class="app">
+    <!-- Header -->
+    <header>
+      <div class="logo">Focus<span>Flow</span></div>
+      <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+    </header>
+
+    <!-- Timer Card -->
+    <div class="card">
+      <!-- Mode Tabs -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="focus">Focus</button>
+        <button class="mode-tab" data-mode="short">Short Break</button>
+        <button class="mode-tab" data-mode="long">Long Break</button>
+      </div>
+
+      <div class="timer-wrap">
+        <!-- SVG Ring -->
+        <div class="ring-container">
+          <svg class="ring-svg" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </linearGradient>
+              <linearGradient id="breakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="110" cy="110" r="96"/>
+            <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96"/>
+          </svg>
+          <div class="ring-center">
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-label" id="timerLabel">Focus Time</div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button class="btn btn-icon" id="resetBtn" title="Reset">↺</button>
+          <button class="btn btn-primary" id="startBtn">Start</button>
+          <button class="btn btn-icon" id="skipBtn" title="Skip">⏭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="sessionsCount">0</div>
+        <div class="stat-label">Sessions Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="focusTime">0m</div>
+        <div class="stat-label">Total Focus</div>
+      </div>
+    </div>
+
+    <!-- Tasks Card -->
+    <div class="card" style="margin-top:20px">
+      <div class="section-title">Tasks</div>
+      <div class="task-input-row">
+        <input class="task-input" id="taskInput" type="text" placeholder="Add a task…" maxlength="120" />
+        <button class="btn-add" id="addTaskBtn" title="Add task">+</button>
+      </div>
+      <div class="task-list" id="taskList">
+        <div class="empty-tasks" id="emptyTasks">No tasks yet. Add one above ✦</div>
+      </div>
+    </div>
+
+    <!-- Notes Card -->
+    <div class="card">
+      <div class="section-title">Notes</div>
+      <textarea class="notes-area" id="notesArea" placeholder="Jot down thoughts, goals, or anything on your mind…" rows="4"></textarea>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
